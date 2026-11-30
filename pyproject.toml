@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,9 +8,16 @@ version = "0.1.0"
 description = "Parse and inspect HeidiSQL settings exports"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 
 [project.scripts]
 heidi-decode = "heidi_decode:main"
+
+[project.urls]
+Repository = "https://github.com/alsd4git/heidisql-settings-export-parser"
+Issues = "https://github.com/alsd4git/heidisql-settings-export-parser/issues"
+Changelog = "https://github.com/alsd4git/heidisql-settings-export-parser/blob/main/CHANGELOG.md"
 
 [tool.uv]
 package = true
