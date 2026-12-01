@@ -1,9 +1,7 @@
 # Release procedure
 
-Version `0.1.0` is prepared but has not been tagged or published. GitHub source
-installation remains the current path. The existing tag workflow produces a
-GitHub Release containing wheel and source distributions. PyPI is a separate
-proposal in [issue #9](https://github.com/alsd4git/heidisql-settings-export-parser/issues/9).
+The tag workflow produces a GitHub Release containing wheel and source distributions.
+The optional PyPI step publishes the same validated files.
 
 ## Validate the candidate
 
@@ -60,3 +58,20 @@ macOS and Windows checks.
 
 On an interrupted publication, inspect the tag, workflow and Release before
 retrying. Never move a published tag or silently replace its artifacts.
+## PyPI publication
+
+After the GitHub Release workflow succeeds, publish the verified wheel and source
+distribution with the manual workflow on `main`:
+
+```sh
+gh workflow run publish-pypi.yml --ref main -f release-tag=vX.Y.Z
+```
+
+For the first upload, configure a pending GitHub Actions Trusted Publisher for
+`heidisql-settings-export-parser` on PyPI: owner `alsd4git`, repository `heidisql-settings-export-parser`,
+workflow `publish-pypi.yml`, environment `pypi`. Restrict this environment to
+the `main` branch. No shared API token is needed.
+
+The workflow requires the exact tag on `main` and compares the public files
+with the retained artifacts from the successful release workflow. Run it before
+those artifacts expire, then verify the uploaded version with a clean install.

@@ -23,9 +23,15 @@ jobs:
       name: pypi
       url: https://pypi.org/project/heidisql-settings-export-parser/
     permissions:
+      actions: read
       contents: read
       id-token: write
     steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
       - name: Download the published GitHub Release artifacts
         shell: bash
         env:
@@ -43,9 +49,22 @@ jobs:
             exit 1
           fi
           version="${RELEASE_TAG#v}"
+          commit="$(git rev-parse --verify "refs/tags/${RELEASE_TAG}^{commit}")"
+          git merge-base --is-ancestor "$commit" HEAD
+          package_version="$(git show "$commit:pyproject.toml" | python3 -c 'import sys, tomllib; print(tomllib.loads(sys.stdin.read())["project"]["version"])')"
+          test "$version" = "$package_version"
+
+          release_run="$(gh run list --workflow release.yml --event push --branch "$RELEASE_TAG" --commit "$commit" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [[ ! "$release_run" =~ ^[0-9]+$ ]]; then
+            echo "No successful release workflow found for this tag and commit" >&2
+            exit 1
+          fi
           wheel="heidisql_settings_export_parser-${version}-py3-none-any.whl"
           sdist="heidisql_settings_export_parser-${version}.tar.gz"
           gh release download "$RELEASE_TAG" --dir dist --pattern "$wheel" --pattern "$sdist"
+          gh run download "$release_run" --name release-distributions --dir verified
+          cmp "verified/$wheel" "dist/$wheel"
+          cmp "verified/$sdist" "dist/$sdist"
           sha256sum "dist/$wheel" "dist/$sdist"
 
       - name: Publish to PyPI via Trusted Publishing
