@@ -1,0 +1,62 @@
+# Release procedure
+
+Version `0.1.0` is prepared but has not been tagged or published. GitHub source
+installation remains the current path. The existing tag workflow produces a
+GitHub Release containing wheel and source distributions. PyPI is a separate
+proposal in [issue #9](https://github.com/alsd4git/heidisql-settings-export-parser/issues/9).
+
+## Validate the candidate
+
+From the reviewed checkout:
+
+```sh
+uv sync --locked --dev
+uv run --locked ruff format --check heidi_decode.py tests
+uv run --locked ruff check --select E9,F63,F7,F82 heidi_decode.py tests
+uv run --locked python -m unittest discover -s tests -v
+uv build
+```
+
+The build backend minimum supports the SPDX license metadata in
+`pyproject.toml`. Verify that both distributions contain the decoder and MIT
+license, and that their metadata names the same version, `heidi-decode` entry
+point, README description and canonical repository/issue URLs.
+
+Install and run each artifact outside the checkout. These POSIX-shell
+commands use only the repository's synthetic export; adjust the filenames
+when preparing another version:
+
+```sh
+RELEASE_CHECKOUT="$(pwd)"
+(
+  cd "$(mktemp -d)"
+  uvx --isolated --from "$RELEASE_CHECKOUT/dist/heidisql_settings_export_parser-0.1.0-py3-none-any.whl" heidi-decode --help
+  uvx --isolated --from "$RELEASE_CHECKOUT/dist/heidisql_settings_export_parser-0.1.0-py3-none-any.whl" heidi-decode "$RELEASE_CHECKOUT/examples/synthetic-export.txt"
+  uvx --isolated --from "$RELEASE_CHECKOUT/dist/heidisql_settings_export_parser-0.1.0.tar.gz" heidi-decode "$RELEASE_CHECKOUT/examples/synthetic-export.txt"
+)
+```
+
+Both password fields must remain `[hidden]`. Never use a real export or
+decoded credentials for package validation. Confirm the supported Python/OS
+CI matrix on the exact final commit; a local Linux run does not replace
+macOS and Windows checks.
+
+## Finalize and publish after approval
+
+1. Confirm the release version and obtain explicit publication approval.
+2. Keep `project.version` and `uv.lock` aligned. Give the prepared changelog
+   section its actual release date and remove the unpublished-status
+   sentence, keeping `[Unreleased]` for future changes. Re-run validation.
+3. Merge the reviewed candidate into `main` and verify the resulting CI.
+   Confirm the remote is `alsd4git/heidisql-settings-export-parser` and the
+   worktree is clean. Do not tag an unmerged feature branch.
+4. Create an annotated `v<project.version>` tag on the approved `main`
+   commit and push that tag. The existing workflow checks the version and
+   changelog, runs the test suite, builds both distributions and checks the
+   installed wheel before creating the GitHub Release. It does not upload
+   to PyPI.
+5. Verify the actual uploaded artifacts and clean installs before changing
+   README examples from the default branch to the released tag.
+
+On an interrupted publication, inspect the tag, workflow and Release before
+retrying. Never move a published tag or silently replace its artifacts.

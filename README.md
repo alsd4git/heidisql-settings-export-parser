@@ -19,6 +19,7 @@ and usernames.
 
 - Python 3.10 or newer
 - [uv](https://docs.astral.sh/uv/)
+- Git for installation from the GitHub source URL
 
 ## Installation
 
@@ -37,8 +38,9 @@ uvx --from git+https://github.com/alsd4git/heidisql-settings-export-parser.git h
 
 No packaged release has been published yet. Once a release exists, append its tag
 to the Git URL, for example `@v0.1.0`, to select that version. The release workflow
-builds wheel and source distributions without publishing to PyPI. Record the version
-in [CHANGELOG.md](CHANGELOG.md) before pushing a matching tag.
+builds wheel and source distributions without publishing to PyPI. Maintainers
+follow the [release procedure](RELEASING.md) to verify both artifacts and finalize
+the prepared notes in [CHANGELOG.md](CHANGELOG.md) before tagging.
 
 ## Quickstart demo
 
@@ -47,7 +49,7 @@ It is safe for documentation and testing, but do not use this example as a real
 connection. HeidiSQL exports can contain recoverable credentials. Keep real
 exports and decoded output out of Git, logs, screenshots, and chat transcripts.
 
-Run the parser on the example:
+From a [source checkout](#development), run the parser on the example:
 
 ```bash
 uv run heidi-decode examples/synthetic-export.txt
