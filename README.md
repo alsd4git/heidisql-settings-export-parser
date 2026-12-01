@@ -1,7 +1,7 @@
 # HeidiSQL Settings Export Parser
 
 [![CI](https://github.com/alsd4git/heidisql-settings-export-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/alsd4git/heidisql-settings-export-parser/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://raw.githubusercontent.com/alsd4git/heidisql-settings-export-parser/main/LICENSE)
 
 Parse a HeidiSQL settings export and print its connection settings in a readable
 form. The decoder targets the password representation used by HeidiSQL 12.x.
@@ -22,6 +22,8 @@ and usernames.
 - Git for installation from the GitHub source URL
 
 ## Installation
+
+For versions listed on [PyPI](https://pypi.org/project/heidisql-settings-export-parser/), use `uv tool install heidisql-settings-export-parser` or `uvx --from heidisql-settings-export-parser heidi-decode --help`.
 
 Install directly from the default branch on GitHub:
 
@@ -64,7 +66,7 @@ directory:
 uv run python demos/render_quickstart.py
 ```
 
-![heidi-decode output for synthetic demo data](docs/assets/quickstart-output.svg)
+![heidi-decode output for synthetic demo data](https://raw.githubusercontent.com/alsd4git/heidisql-settings-export-parser/main/docs/assets/quickstart-output.svg)
 
 The preview comes from the parser's actual command-line entry point in
 [`heidi_decode.py`](heidi_decode.py). The renderer captures stdout and writes a
@@ -188,4 +190,4 @@ on Linux with Python 3.15.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/alsd4git/heidisql-settings-export-parser/blob/main/LICENSE).
