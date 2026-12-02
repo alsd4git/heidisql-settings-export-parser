@@ -1,6 +1,7 @@
 # HeidiSQL Settings Export Parser
 
 [![CI](https://github.com/alsd4git/heidisql-settings-export-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/alsd4git/heidisql-settings-export-parser/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/heidisql-settings-export-parser)](https://pypi.org/project/heidisql-settings-export-parser/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://raw.githubusercontent.com/alsd4git/heidisql-settings-export-parser/main/LICENSE)
 
 Parse a HeidiSQL settings export and print its connection settings in a readable
@@ -23,26 +24,28 @@ and usernames.
 
 ## Installation
 
-For versions listed on [PyPI](https://pypi.org/project/heidisql-settings-export-parser/), use `uv tool install heidisql-settings-export-parser` or `uvx --from heidisql-settings-export-parser heidi-decode --help`.
+Install [`heidisql-settings-export-parser` from PyPI](https://pypi.org/project/heidisql-settings-export-parser/).
+The installed command is `heidi-decode`:
 
-Install directly from the default branch on GitHub:
-
-```bash
-uv tool install git+https://github.com/alsd4git/heidisql-settings-export-parser.git
+```sh
+uv tool install heidisql-settings-export-parser
 heidi-decode --help
 ```
 
 For one-off use:
 
-```bash
-uvx --from git+https://github.com/alsd4git/heidisql-settings-export-parser.git heidi-decode export_heidi.txt
+```sh
+uvx --from heidisql-settings-export-parser heidi-decode export_heidi.txt
 ```
 
-No packaged release has been published yet. Once a release exists, append its tag
-to the Git URL, for example `@v0.1.0`, to select that version. The release workflow
-builds wheel and source distributions without publishing to PyPI. Maintainers
-follow the [release procedure](RELEASING.md) to verify both artifacts and finalize
-the prepared notes in [CHANGELOG.md](CHANGELOG.md) before tagging.
+For a GitHub installation, pin the source to a [release tag](https://github.com/alsd4git/heidisql-settings-export-parser/releases):
+
+```sh
+uv tool install "git+https://github.com/alsd4git/heidisql-settings-export-parser.git@v0.1.0"
+```
+
+See the [changelog](CHANGELOG.md) for version history and the
+[release procedure](RELEASING.md) for maintainer instructions.
 
 ## Quickstart demo
 
