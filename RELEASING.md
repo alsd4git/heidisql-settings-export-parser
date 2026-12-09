@@ -60,8 +60,10 @@ On an interrupted publication, inspect the tag, workflow and Release before
 retrying. Never move a published tag or silently replace its artifacts.
 ## PyPI publication
 
-After the GitHub Release workflow succeeds, publish the verified wheel and source
-distribution with the manual workflow on `main`:
+After the tag's GitHub Release workflow succeeds, `publish-pypi.yml` verifies
+the release assets against that run's artifacts and publishes them to PyPI.
+If automatic publication did not start, verify that the version is absent from
+PyPI before dispatching the recovery workflow on `main`:
 
 ```sh
 gh workflow run publish-pypi.yml --ref main -f release-tag=vX.Y.Z
@@ -73,5 +75,6 @@ workflow `publish-pypi.yml`, environment `pypi`. Restrict this environment to
 the `main` branch. No shared API token is needed.
 
 The workflow requires the exact tag on `main` and compares the public files
-with the retained artifacts from the successful release workflow. Run it before
-those artifacts expire, then verify the uploaded version with a clean install.
+with the retained artifacts from the successful release workflow. For recovery,
+dispatch it before those artifacts expire. Verify the uploaded version with a
+clean install.
