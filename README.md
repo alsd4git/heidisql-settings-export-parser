@@ -20,7 +20,6 @@ and usernames.
 
 - Python 3.10 or newer
 - [uv](https://docs.astral.sh/uv/)
-- Git for installation from the GitHub source URL
 
 ## Installation
 
@@ -38,14 +37,19 @@ For one-off use:
 uvx --from heidisql-settings-export-parser heidi-decode export_heidi.txt
 ```
 
-For a GitHub installation, pin the source to a [release tag](https://github.com/alsd4git/heidisql-settings-export-parser/releases):
+### GitHub alternative
+
+If you prefer to install from source, you need Git. Pin the source to a
+[release tag](https://github.com/alsd4git/heidisql-settings-export-parser/releases):
 
 ```sh
 uv tool install "git+https://github.com/alsd4git/heidisql-settings-export-parser.git@v0.1.0"
 ```
 
-See the [changelog](CHANGELOG.md) for version history and the
-[release procedure](RELEASING.md) for maintainer instructions.
+See the [changelog](https://github.com/alsd4git/heidisql-settings-export-parser/blob/main/CHANGELOG.md)
+for version history and the
+[release procedure](https://github.com/alsd4git/heidisql-settings-export-parser/blob/main/RELEASING.md)
+for maintainer instructions.
 
 ## Quickstart demo
 
@@ -72,7 +76,8 @@ uv run python demos/render_quickstart.py
 ![heidi-decode output for synthetic demo data](https://raw.githubusercontent.com/alsd4git/heidisql-settings-export-parser/main/docs/assets/quickstart-output.svg)
 
 The preview comes from the parser's actual command-line entry point in
-[`heidi_decode.py`](heidi_decode.py). The renderer captures stdout and writes a
+[`heidi_decode.py`](https://github.com/alsd4git/heidisql-settings-export-parser/blob/main/heidi_decode.py).
+The renderer captures stdout and writes a
 deterministic SVG. It does not read any HeidiSQL export from your machine.
 
 ## Usage
