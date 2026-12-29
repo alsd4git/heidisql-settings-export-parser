@@ -1,6 +1,7 @@
 # HeidiSQL Settings Export Parser
 
 [![CI](https://github.com/alsd4git/heidisql-settings-export-parser/actions/workflows/ci.yml/badge.svg)](https://github.com/alsd4git/heidisql-settings-export-parser/actions/workflows/ci.yml)
+[![macOS](https://github.com/alsd4git/heidisql-settings-export-parser/actions/workflows/macos.yml/badge.svg)](https://github.com/alsd4git/heidisql-settings-export-parser/actions/workflows/macos.yml)
 [![PyPI](https://img.shields.io/pypi/v/heidisql-settings-export-parser)](https://pypi.org/project/heidisql-settings-export-parser/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://raw.githubusercontent.com/alsd4git/heidisql-settings-export-parser/main/LICENSE)
 

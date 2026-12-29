@@ -1,0 +1,43 @@
+name: macOS compatibility
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      apple_silicon:
+        description: Use an Apple Silicon runner instead of Intel
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: macos-${{ github.event_name }}-${{ github.ref }}-${{ inputs.apple_silicon || false }}
+  cancel-in-progress: true
+
+jobs:
+  compatibility:
+    runs-on: ${{ inputs.apple_silicon && 'macos-latest' || 'macos-26-intel' }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.0.1
+        with:
+          enable-cache: true
+      - name: Run macOS tests
+        shell: bash
+        run: |
+          for version in 3.10 3.11 3.12 3.13 3.14 3.15; do
+            echo "Testing Python $version"
+            export UV_PYTHON="$version"
+            export UV_PROJECT_ENVIRONMENT="$RUNNER_TEMP/venv-$version"
+            uv python install "$version"
+            uv sync --locked --dev
+            uv run --locked python -m unittest discover -s tests -v
+          done
